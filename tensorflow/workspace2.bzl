@@ -20,6 +20,7 @@ load("@local_xla//third_party/FP16:workspace.bzl", FP16 = "repo")
 load("@local_xla//third_party/gemmlowp:workspace.bzl", gemmlowp = "repo")
 load("@local_xla//third_party/git:git_configure.bzl", "git_configure")
 load("@local_xla//third_party/gpus:rocm_configure.bzl", "rocm_configure")
+load("@local_xla//third_party/gpus:cuda_configure.bzl", "cuda_configure")
 load("@local_xla//third_party/gpus:sycl_configure.bzl", "sycl_configure")
 load("@local_xla//third_party/highwayhash:workspace.bzl", highwayhash = "repo")
 load("@local_xla//third_party/hwloc:workspace.bzl", hwloc = "repo")
@@ -105,11 +106,11 @@ def _initialize_third_party():
 
 # Toolchains & platforms required by Tensorflow to build.
 def _tf_toolchains():
-    native.register_execution_platforms("@local_execution_config_platform//:platform")
-    native.register_toolchains("@local_execution_config_python//:py_toolchain")
+    # native.register_execution_platforms("@local_execution_config_platform//:platform")
+    # native.register_toolchains("@local_execution_config_python//:py_toolchain")
 
     # Loads all external repos to configure RBE builds.
-    initialize_rbe_configs()
+    # initialize_rbe_configs()
 
     # Note that we check the minimum bazel version in WORKSPACE.
     clang6_configure(name = "local_config_clang6")
@@ -117,9 +118,10 @@ def _tf_toolchains():
     tensorrt_configure(name = "local_config_tensorrt")
     git_configure(name = "local_config_git")
     syslibs_configure(name = "local_config_syslibs")
-    python_configure(name = "local_config_python")
+    # python_configure(name = "local_config_python")
+    cuda_configure(name = "local_config_cuda")
     rocm_configure(name = "local_config_rocm")
-    sycl_configure(name = "local_config_sycl")
+    # sycl_configure(name = "local_config_sycl")
     remote_execution_configure(name = "local_config_remote_execution")
 
     # For windows bazel build

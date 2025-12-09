@@ -63,7 +63,7 @@ def _sycl_include_path(repository_ctx, sycl_config, bash_bin):
 
 def enable_sycl(repository_ctx):
     """Returns whether to build with SYCL support."""
-    return int(get_host_environ(repository_ctx, "TF_NEED_SYCL", False))
+    return int(False)
 
 def auto_configure_fail(msg):
     """Output failure message when auto configuration fails."""

@@ -278,7 +278,7 @@ def _cuda_include_path(repository_ctx, cuda_config):
 
 def enable_cuda(repository_ctx):
     """Returns whether to build with CUDA support."""
-    return int(get_host_environ(repository_ctx, "TF_NEED_CUDA", False))
+    return int(False)
 
 def matches_version(environ_version, detected_version):
     """Checks whether the user-specified version matches the detected version.

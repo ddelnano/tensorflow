@@ -154,7 +154,7 @@ def _create_dummy_repository(repository_ctx):
 
 def enable_tensorrt(repository_ctx):
     """Returns whether to build with TensorRT support."""
-    return int(get_host_environ(repository_ctx, _TF_NEED_TENSORRT, False))
+    return int(False)
 
 def _get_tensorrt_static_path(repository_ctx):
     """Returns the path for TensorRT static libraries."""
@@ -284,7 +284,7 @@ def _py_tmpl_dict(d):
 def _tensorrt_configure_impl(repository_ctx):
     """Implementation of the tensorrt_configure repository rule."""
 
-    if get_host_environ(repository_ctx, _TF_TENSORRT_CONFIG_REPO) != None:
+    if False:
         # Forward to the pre-configured remote repository.
         remote_config_repo = repository_ctx.os.environ[_TF_TENSORRT_CONFIG_REPO]
         repository_ctx.template("BUILD", config_repo_label(remote_config_repo, ":BUILD"), {})
